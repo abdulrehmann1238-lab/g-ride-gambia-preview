@@ -1,0 +1,121 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@layer base {
+  :root {
+    --gride-forest: #244D3B;
+    --gride-deep: #19392D;
+    --gride-sage: #E7EEE7;
+    --gride-ivory: #FAF9F5;
+    --gride-white: #FFFFFF;
+    --gride-charcoal: #292E2B;
+    --gride-muted: #858B86;
+    --gride-sand: #EDE5D8;
+    --gride-terracotta: #B97960;
+    --gride-border: #E9E9E2;
+  }
+
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+    background-color: #FAF9F5;
+    color: #292E2B;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-heading {
+    font-family: 'Manrope', 'Inter', sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D3D6CE;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #858B86;
+}
+
+/* Loading screen route animation */
+@keyframes drawRoute {
+  from {
+    stroke-dashoffset: 240;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes moveMarker {
+  0% {
+    transform: translateX(0px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(188px);
+    opacity: 0.9;
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-draw-route {
+  stroke-dasharray: 240;
+  animation: drawRoute 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-move-marker {
+  animation: moveMarker 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-fade-slide-up {
+  animation: fadeSlideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-draw-route,
+  .animate-move-marker,
+  .animate-fade-slide-up {
+    animation: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Leaflet map container clean styling */
+.leaflet-container {
+  font-family: 'Inter', sans-serif !important;
+  background-color: #E7EEE7;
+}
